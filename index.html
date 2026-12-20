@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f4f3ee" />
+  <link rel="icon" type="image/svg+xml" href="./brand.svg" />
+  <link rel="stylesheet" href="/src/style.css" />
+  <style>html, body { overflow-x: clip; } :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; } button:disabled { cursor: not-allowed; } button:active { transform: scale(.98); }</style>
+  <meta name="description" content="입찰 평가본을 기기 안에서 점검하는 문서 검수 도구" />
+  <title>가림선 | 평가본 사전검수</title>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="brand" viewBox="0 0 40 40"><path d="M8 5h15l9 9v20H8z" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"/><path d="M23 5v10h9M13 21h14M13 27h10" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/><path d="M4 17h8M28 17h8" stroke="var(--color-accent)" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
+    <symbol id="file" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6zM14 3v6h5M9 13h7M9 17h6"/></symbol>
+    <symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></symbol>
+    <symbol id="settings" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.4" fill="currentColor"/><circle cx="15" cy="17" r="2.4" fill="currentColor"/></symbol>
+    <symbol id="left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+  </svg>
+  <header class="topbar">
+    <div class="top-inner">
+      <a class="brand" href="#workspace" aria-label="가림선 작업 공간"><svg class="brand-icon" aria-hidden="true" focusable="false"><use href="#brand"/></svg><span>가림선</span></a>
+      <span class="brand-divider"></span><span class="product-label">입찰 문서 검수</span>
+      <button id="help-button" class="text-button top-help" type="button">검수 방법</button><div class="privacy"><svg class="icon" aria-hidden="true" focusable="false"><use href="#lock"/></svg>기기 내 분석</div>
+    </div>
+  </header>
+  <main id="workspace" class="workspace">
+    <section class="heading">
+      <div><h1>평가본 사전검수</h1><p>공고에서 정한 금지어와 제출 조건을 평가본에 대조합니다.</p></div>
+      <div class="actions">
+        <button id="settings-button" class="button secondary" type="button"><svg class="icon" aria-hidden="true" focusable="false"><use href="#settings"/></svg>검수 설정</button>
+        <button id="open-button" class="button primary" type="button"><svg class="icon" aria-hidden="true" focusable="false"><use href="#upload"/></svg>PDF 열기</button>
+        <input id="file-input" type="file" accept="application/pdf,.pdf" hidden />
+      </div>
+    </section>
+    <section class="filebar" aria-label="현재 문서">
+      <div class="file-ident"><span class="file-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#file"/></svg></span><div><strong id="file-name">문서 준비 중</strong><div id="file-meta" class="muted">가상 체험 문서를 불러옵니다.</div></div></div>
+      <div class="file-actions"><button id="demo-button" class="text-button" type="button">체험 문서</button><button id="export-button" class="button secondary small" type="button" disabled><svg class="icon" aria-hidden="true" focusable="false"><use href="#download"/></svg>검수 기록</button></div>
+    </section>
+    <div id="status" class="status" role="status" aria-live="polite" hidden></div>
+    <section class="review-grid" aria-label="문서 검수 작업 영역">
+      <div class="viewer">
+        <div class="panel-bar"><h2>문서 보기</h2><div class="viewer-tools"><label class="zoom-label" for="zoom">확대</label><select id="zoom" aria-label="문서 확대 비율"><option value="1">맞춤</option><option value="1.25">125%</option><option value="1.5">150%</option><option value="2">200%</option></select><div class="pager"><button id="prev" class="icon-button" type="button" aria-label="이전 쪽" disabled><svg class="icon" aria-hidden="true" focusable="false"><use href="#left"/></svg></button><span id="page-number">0 / 0</span><button id="next" class="icon-button" type="button" aria-label="다음 쪽" disabled><svg class="icon" aria-hidden="true" focusable="false"><use href="#right"/></svg></button></div></div></div>
+        <div id="paper-area" class="paper-area"><div id="paper" class="paper"><div id="canvas-host"></div><div id="highlights" class="highlights"></div></div></div>
+      </div>
+      <div class="inspector">
+        <div class="panel-bar"><h2>검수 항목</h2><span id="issue-count" class="count">0건</span></div>
+        <div class="inspector-body">
+          <div id="summary" class="summary" aria-live="polite">검수 결과를 준비합니다.</div>
+          <div class="filter-row" role="group" aria-label="검수 항목 필터">
+            <button class="filter active" data-filter="all" type="button" aria-pressed="true">전체</button>
+            <button class="filter" data-filter="pending" type="button" aria-pressed="false">미확인</button>
+            <button class="filter" data-filter="reviewed" type="button" aria-pressed="false">확인 기록</button>
+          </div>
+          <div id="issues" class="issues"></div>
+          <div id="notes" class="notes" hidden></div>
+        </div>
+      </div>
+    </section>
+    <p class="footnote">검출 결과는 검토 후보입니다. 공고 원문과 대조하고 최종 제출 여부를 직접 확인하세요.</p>
+  </main>
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <form id="settings-form">
+      <div class="dialog-head"><h2 id="settings-title">검수 설정</h2><button class="icon-button" id="close-settings" type="button" aria-label="설정 닫기"><svg class="icon" aria-hidden="true" focusable="false"><use href="#close"/></svg></button></div>
+      <p class="dialog-intro">공고 원문에서 확인한 조건을 입력하세요.</p>
+      <label for="terms">금지어</label><textarea id="terms" rows="3" placeholder="회사명, 대표자명, 도메인 등"></textarea>
+      <p class="field-help">쉼표나 줄바꿈으로 구분합니다. 해당 공고에서 금지한 표현만 입력하세요.</p>
+      <div class="form-grid"><div><label for="limit">쪽수 한도</label><input id="limit" type="number" min="1" max="10000" placeholder="제한 없음" /></div><div><label for="exclude">계산에서 뺄 쪽</label><input id="exclude" placeholder="예: 1, 2" /></div></div>
+      <label class="check-label"><input id="contacts" type="checkbox" checked />이메일·전화번호 후보 확인</label>
+      <label class="check-label"><input id="ocr" type="checkbox" />이미지 속 글자도 읽기</label>
+      <p class="field-help">이미지 글자는 앞 20쪽까지 검사합니다. 시간이 더 걸릴 수 있습니다.</p>
+      <label for="logo-input">로고 기준 이미지</label><input id="logo-input" type="file" accept="image/png,image/jpeg" />
+      <p id="logo-status" class="field-help">선택 사항입니다. 앞 30쪽에서 유사 영역을 찾습니다.</p>
+      <button id="remove-logo" class="text-button" type="button" hidden>기준 이미지 해제</button>
+      <div id="form-error" class="form-error" role="alert" hidden></div>
+      <div class="dialog-actions"><button id="cancel-settings" class="button secondary" type="button">취소</button><button class="button primary" type="submit">검수 실행</button></div>
+    </form>
+  </dialog>
+  <dialog id="help-dialog" aria-labelledby="help-title">
+    <div class="dialog-head"><h2 id="help-title">검수 방법</h2><button id="close-help" class="icon-button" type="button" aria-label="도움말 닫기"><svg class="icon" aria-hidden="true" focusable="false"><use href="#close"/></svg></button></div>
+    <ol class="help-list"><li>평가용 PDF를 엽니다.</li><li>공고의 금지어와 쪽수 기준을 입력합니다.</li><li>필요하면 이미지 글자 검사와 로고 기준 이미지를 설정합니다.</li><li>발견 위치를 확인하고 검수 기록을 내려받습니다.</li></ol>
+    <p class="field-help">이미지 비교와 글자 인식에는 누락과 오탐이 있을 수 있습니다. 숨겨진 도형, 문맥상 암시, 모든 문서 형식을 자동 판정할 수 없습니다.</p>
+  </dialog>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
