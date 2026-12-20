@@ -44,11 +44,13 @@
 | [나라장터 공고 R26BK01315341](https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01315341&bidPbancOrd=000&fileSeq=1&fileType=&prcmBsneSeCd=01#page=4) | 식별 표시 마스킹과 미이행 시 기술능력 평가 감점 안내 | 실제 사례의 요구는 확인되나 발생 빈도는 알 수 없다. |
 | [LH 제안요청서](https://www.lh.or.kr/boardDownload.es?bid=0034&list_no=727787&seq=3#page=9) | 익명화와 평가 관련 조건 | 조건을 개별 공고에 맞춰 설정해야 한다. |
 | [나입찰](https://naipchal.kr/features/proposal) | 제안서 생성과 식별 표현 검사, 미해결 시 내려받기 제한 | 직접 경쟁 가능한 기능이다. 외부 작성 PDF를 받는 독립 검토 흐름의 수요를 확인해야 한다. 안내된 월 49,000원 상품에는 제안서 패키지 3건 등이 포함된다. |
+| [수주패스](https://www.sujupass.com/pricing) | 공고 분석과 제안서 채점·작성, 월 5만~50만 원 요금 안내 | 제안서 업무용 구독 가격의 비교 사례다. 블라인드 검출 범위와 실제 결제 건수는 확인하지 못했다. |
 | [Adobe Acrobat Pro](https://helpx.adobe.com/kr/acrobat/desktop/protect-documents/redact-pdfs/sanitize.html) | PDF 교정 및 숨겨진 정보 제거 | 이미 보유한 도구를 쓰는 고객은 추가 구매 이유가 약할 수 있다. |
 | [SK AX Proposal](https://www.skax.co.kr/ax-services/proposal) | 제안서와 RFP 대조, 오탈자와 용어 검토 | 기업용 제안 검토 기능과 겹친다. 개별 가격과 동일 조건 성능은 확인하지 못했다. |
 | [모아로](https://moaro.io/pdf-feedback) | PDF 위치별 피드백, 버전별 검수 기록 | 검토 기록만으로는 차별화하기 어렵다. 익명화 규칙의 검출 품질을 비교해야 한다. |
 | [Pressria](https://verify.pressria.com/) | 인쇄용 PDF 규격 기본 검사 | PDF 검사라는 넓은 범주는 무료 대안도 있다. 검사 항목과 처리 위치를 비교해야 한다. |
 | [크몽 제안 문서 서비스](https://kmong.com/gig/539428) | 제안·사업 문서 관련 제작 및 피드백 서비스 사례 | 외주 지출의 인접 사례다. 익명화 검사 단독 결제의 근거는 아니다. |
+| [PRESALES](https://presales.co.kr/consulting) | 제출 전 파일·주의 표현 점검을 포함하는 상담, 시작 가격 15만 원 안내 | 사람의 종합 검토를 포함한 가격 안내다. 자동 익명화 검사와 범위가 다르다. |
 
 가림선의 제안은 서로 다른 작성 도구에서 나온 평가용 PDF를 로컬에서 검토하고, 공고별 규칙과 발견 위치를 한 화면에서 기록하는 것이다. 경쟁사의 기능 부재나 독점 기술을 주장하지 않는다. 로컬 처리와 기존 절차에 맞는 기록이 비용을 정당화하는지 시험해야 한다.
 
