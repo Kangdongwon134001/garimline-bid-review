@@ -20,3 +20,9 @@ for (const lang of ['kor', 'eng']) {
   await cp(join(root, `@tesseract.js-data/${lang}/${version}/${lang}.traineddata.gz`),
     join(target, `${lang}.traineddata.gz`));
 }
+await mkdir('public/licenses', { recursive: true });
+for (const [source, name] of [
+  ['pdfjs-dist/LICENSE', 'pdfjs.txt'],
+  ['tesseract.js/LICENSE.md', 'tesseract-js.txt'],
+  ['tesseract.js-core/LICENSE', 'tesseract-core.txt'],
+]) await cp(join(root, source), join('public/licenses', name));

@@ -8,6 +8,35 @@
 
 첫 고객 가설은 여러 업체의 제안서를 반복 제작하는 소규모 제안서 대행사다. 실무자가 검사하고 팀장이 월 구독을 결제하는 구조를 가정한다. 실제 공고의 조건을 입력하고 외부에서 받은 PDF의 본문·속성·주석·이미지 후보를 검토한다. 공고 확인과 최종 판단은 담당자에게 남는다.
 
+## 공개 자료 표본
+
+아래는 익명화 안내가 표시된 공고를 검색해 모은 목적 표본이다. 전체 공고의 무작위 표본이 아니며 동일 발주처나 같은 양식이 섞일 수 있다. 연간 수요나 오류 발생률을 이 표본에서 추정하지 않는다.
+
+| 공고번호 | 안내된 조건 |
+| --- | --- |
+| [R26BK01315341](https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01315341&bidPbancOrd=000&fileSeq=1&fileType=&prcmBsneSeCd=01#page=4) | 회사명·대표자·로고 등 마스킹, 미이행 시 기술능력 평가 만점의 5% 감점 안내 |
+| [R26BK01861950](https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01861950&bidPbancOrd=000&fileSeq=1&fileType=&prcmBsneSeCd=03#page=4) | 블라인드 자료 별도 제출, 인력 이름 가림, 위반 시 0.3점 감점 안내 |
+| [R26BK01819142](https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01819142&bidPbancOrd=000&fileSeq=2&fileType=&prcmBsneSeCd=03#page=5) | 원본과 블라인드 자료 구분, 사업명과 인력 이름 표기 제한 |
+| [R26BK01728317](https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01728317&bidPbancOrd=000&fileSeq=1&fileType=&prcmBsneSeCd=03#page=5) | 회사명·로고·연락처 등 표기 제한, 0.3점 감점 안내 |
+| [R26BK01782177](https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01782177&bidPbancOrd=000&fileSeq=2&fileType=&prcmBsneSeCd=03#page=4) | 회사명·대표자·로고·인력정보 표기 시 3점 감점 안내 |
+| [R26BK01816161](https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01816161&bidPbancOrd=000&fileSeq=1&fileType=&prcmBsneSeCd=03#page=5) | 원본과 블라인드용 자료 구분, 식별 표시 제한 |
+
+## 구매자 탐색 목록
+
+공개 사이트에서 제안서 제작 또는 입찰 관련 대행을 안내하는 업체를 찾았다. 아래 목록은 조사 출발점이다. 직원 수, 월 처리 건수, 구매 권한과 결제 의사는 확인하지 않았다. 연락이나 영업은 진행하지 않았다.
+
+| 업체 | 공개 안내 |
+| --- | --- |
+| [하다컴퍼니](https://hadacompany.com/service/proposal) | 입찰 제안서 제작 대행 |
+| [비즈믹스컨설팅](https://bizmix.co.kr/management/proposal/) | 정부기관·공공기관 제안서 작성 |
+| [라이언피피티](https://www.lionppt.com/proposal/) | 경쟁입찰 제안서 기획·디자인 |
+| [심플피티](https://www.simplept.co.kr/consulting) | 제안서 제작·컨설팅 |
+| [소셜라인](https://sociallinelab.co.kr/) | 공공 입찰 제안서 제작 안내 |
+| [더팀그룹](https://teamppt.co.kr/service/bids-proposals/) | 입찰 제안서와 발표자료 제작 안내 |
+| [BLUE JODAL](https://bluejodal.kr/proposal-writing) | 제안서 편집·발표자료 대행 |
+
+43팀을 확보하려면 가령 적격 후보의 10%가 결제할 경우 430팀, 20%라면 215팀이 필요하다. 위 7곳은 전체 시장의 크기나 전환율을 보여 주지 않는다. 적격 업체 목록을 더 확보할 수 있는지가 사업의 선행 조건이다.
+
 ## 경쟁과 대체
 
 | 사례 | 확인한 제공 기능 | 가림선에 주는 시사점 |
@@ -43,6 +72,8 @@
 | 70 | 3,430,000원 | +606,100원 |
 
 손익분기는 43팀이다. 가격 29,000원이나 지원 60분이면 결과는 `node scripts/business-model.mjs`로 다시 계산할 수 있다. 초기 개발 80시간 200만 원과 팀당 초기 도입 2시간 5만 원을 별도로 잡으면 70팀의 초기 비용은 550만 원이다. 70팀에 도달한 뒤 월 손익이 유지된다는 가정에서 단순 회수는 약 9.1개월이다. 확보 기간, 초기 영업비 변동, 세금, 자금조달 비용은 제외했다.
+
+월 신규 5팀과 기존 고객 이탈률 5%를 가정하면 고객 수는 `N(t)=0.95×N(t-1)+5`로 증가한다. 0팀에서 시작해 43팀에 도달하려면 약 11개월이 걸린다. 월 신규 2팀이면 장기적으로 40팀에 수렴해 손익분기에 도달하지 못한다. 확보 기간의 적자와 신규 고객 도입비는 별도 자금이 필요하다.
 
 고객이 월 8건을 검토하고 인건비가 시간당 25,000원이라면 49,000원을 절감하려면 건당 약 14.7분을 줄여야 한다. 5분 절감은 월 약 16,667원, 20분 절감은 월 약 66,667원이다. 실제 절감시간과 결제 의사는 확인하지 않았다.
 
